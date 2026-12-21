@@ -1,0 +1,421 @@
+{
+ "_meta": {
+  "title": "Travel data usage estimator parameters",
+  "checked": "2026-12-21",
+  "unit": "MB per hour unless stated",
+  "mb_per_gb": 1024,
+  "sources": {
+   "netflix": {
+    "url": "https://help.netflix.com/en/node/87",
+    "who": "Netflix 官方帮助中心（第一方）",
+    "date": "retrieved 2026-12-21"
+   },
+   "starhub": {
+    "url": "https://www.starhub.com/personal/how-to/app-data-usage.html",
+    "who": "StarHub 新加坡运营商",
+    "date": "2026-03-10"
+   },
+   "lowi": {
+    "url": "https://www.lowi.es/blog/how-much-mobile-data-do-i-need/",
+    "who": "Lowi 西班牙运营商（Vodafone 旗下）",
+    "date": "2026-09-24"
+   },
+   "onenz": {
+    "url": "https://one.nz/faq/how-much-data-will-i-use-while-roaming",
+    "who": "One NZ 新西兰运营商，引用新西兰电信运营商论坛 TCF 指南",
+    "date": "2024-09-05"
+   },
+   "vodafone_uk": {
+    "url": "https://www.vodafone.co.uk/data-calculator",
+    "who": "Vodafone UK 流量计算器 FAQ",
+    "date": "retrieved 2026-12-21"
+   }
+  },
+  "method": "values = every figure found in the cited operator/app pages, verbatim converted to MB/h. default_mb_h = the figure we chose for the calculator, with reason. Chinese apps (微信/抖音/小红书/高德) have no public operator figures; they are mapped to the nearest category and labelled '映射'.",
+  "safety_margin": "建议结果乘 1.2 再推荐套餐，并在页面写明「估算，按运营商公开的平均值，实际看画质和用法」。1.2 是我们的取值，不是来源。",
+  "copy_rules": "不要写「实测」。页面写数据来源：Netflix 帮助中心、StarHub、Lowi、One NZ。"
+ },
+ "activities": [
+  {
+   "key": "maps",
+   "zh": "地图导航",
+   "en": "Maps & navigation",
+   "es": "Mapas y navegación",
+   "examples": [
+    "Google Maps",
+    "高德/百度地图（映射，无专门数据）",
+    "Apple 地图"
+   ],
+   "values": [
+    [
+     5,
+     "starhub",
+     "Google Maps navigation only"
+    ],
+    [
+     36,
+     "onenz",
+     "Google Maps, 1 hour"
+    ],
+    [
+     50,
+     "starhub",
+     "Street View"
+    ],
+    [
+     150,
+     "starhub",
+     "Satellite view"
+    ]
+   ],
+   "default_mb_h": 36,
+   "default_why": "导航时常会顺带看地点信息，取 One NZ 的 36 而不是纯导航 5"
+  },
+  {
+   "key": "browsing",
+   "zh": "网页浏览",
+   "en": "Web browsing",
+   "es": "Navegación web",
+   "examples": [
+    "查攻略",
+    "订票网站"
+   ],
+   "values": [
+    [
+     20,
+     "onenz",
+     "Browsing, 1 hour"
+    ]
+   ],
+   "default_mb_h": 20,
+   "default_why": "只有一个运营商数字；图片多的网站会更高，高值未知"
+  },
+  {
+   "key": "social_feed",
+   "zh": "刷图文社交",
+   "en": "Social feed (photos)",
+   "es": "Redes sociales (fotos)",
+   "examples": [
+    "Instagram 图片",
+    "Facebook",
+    "X",
+    "小红书图文（映射）"
+   ],
+   "values": [
+    [
+     20,
+     "onenz",
+     "Social media, 1 hour"
+    ],
+    [
+     120,
+     "starhub",
+     "Instagram feed (photos)"
+    ],
+    [
+     150,
+     "lowi",
+     "Facebook/X low end"
+    ],
+    [
+     500,
+     "lowi",
+     "Facebook/X high end"
+    ]
+   ],
+   "default_mb_h": 150,
+   "default_why": "取 Lowi 区间下限，和 StarHub 120 接近；One NZ 20 偏老（2024，图片少）"
+  },
+  {
+   "key": "short_video",
+   "zh": "刷短视频",
+   "en": "Short video",
+   "es": "Vídeos cortos",
+   "examples": [
+    "TikTok",
+    "Instagram Reels",
+    "抖音/小红书视频（映射）"
+   ],
+   "values": [
+    [
+     360,
+     "starhub",
+     "TikTok data saver"
+    ],
+    [
+     600,
+     "lowi",
+     "TikTok/Reels low end"
+    ],
+    [
+     840,
+     "starhub",
+     "TikTok standard (default)"
+    ],
+    [
+     1500,
+     "lowi",
+     "TikTok/Reels high end"
+    ],
+    [
+     1800,
+     "starhub",
+     "TikTok HD"
+    ]
+   ],
+   "default_mb_h": 840,
+   "default_why": "StarHub 写明 TikTok 默认画质 840"
+  },
+  {
+   "key": "video_sd",
+   "zh": "看视频（标清）",
+   "en": "Video streaming (SD)",
+   "es": "Vídeo (SD)",
+   "examples": [
+    "Netflix 标准",
+    "YouTube 480p"
+   ],
+   "values": [
+    [
+     300,
+     "netflix",
+     "Low, up to 0.3 GB/h"
+    ],
+    [
+     560,
+     "starhub",
+     "YouTube 480p"
+    ],
+    [
+     700,
+     "netflix",
+     "Medium (SD), up to 0.7 GB/h"
+    ]
+   ],
+   "default_mb_h": 700,
+   "default_why": "Netflix 官方标清上限"
+  },
+  {
+   "key": "video_hd",
+   "zh": "看视频（高清）",
+   "en": "Video streaming (HD)",
+   "es": "Vídeo (HD)",
+   "examples": [
+    "YouTube 720p/1080p",
+    "Netflix HD"
+   ],
+   "values": [
+    [
+     1500,
+     "lowi",
+     "YouTube 720p"
+    ],
+    [
+     1800,
+     "starhub",
+     "YouTube 720p (detail section)"
+    ],
+    [
+     3000,
+     "netflix",
+     "HD up to 3 GB/h"
+    ],
+    [
+     3000,
+     "lowi",
+     "YouTube 1080p"
+    ]
+   ],
+   "default_mb_h": 1500,
+   "default_why": "手机上多是 720p；1080p 按 3000"
+  },
+  {
+   "key": "music",
+   "zh": "听音乐",
+   "en": "Music streaming",
+   "es": "Música en streaming",
+   "examples": [
+    "Spotify",
+    "Apple Music",
+    "QQ 音乐（映射）"
+   ],
+   "values": [
+    [
+     40,
+     "starhub",
+     "Spotify normal 96 kbps"
+    ],
+    [
+     60,
+     "onenz",
+     "Music streaming"
+    ],
+    [
+     115,
+     "vodafone_uk",
+     "320 kbps, just over 115 MB/h"
+    ],
+    [
+     150,
+     "starhub",
+     "Spotify very high 320 kbps"
+    ],
+    [
+     600,
+     "starhub",
+     "Lossless"
+    ]
+   ],
+   "default_mb_h": 60,
+   "default_why": "取 One NZ 60，介于普通和高音质之间"
+  },
+  {
+   "key": "voice_call",
+   "zh": "网络语音通话",
+   "en": "Voice call (app)",
+   "es": "Llamada de voz (app)",
+   "examples": [
+    "WhatsApp 语音",
+    "微信语音（映射，无专门数据）"
+   ],
+   "values": [
+    [
+     30,
+     "starhub",
+     "WhatsApp voice (snapshot)"
+    ],
+    [
+     35,
+     "starhub",
+     "Zoom audio only"
+    ],
+    [
+     40,
+     "starhub",
+     "WhatsApp text/audio calls"
+    ]
+   ],
+   "default_mb_h": 40,
+   "default_why": "取高一点保守"
+  },
+  {
+   "key": "video_call",
+   "zh": "视频通话",
+   "en": "Video call",
+   "es": "Videollamada",
+   "examples": [
+    "WhatsApp 视频",
+    "微信视频（映射）",
+    "FaceTime（映射）"
+   ],
+   "values": [
+    [
+     80,
+     "onenz",
+     "Skype video chat (2024 guide, likely low)"
+    ],
+    [
+     250,
+     "starhub",
+     "WhatsApp 1:1 video"
+    ],
+    [
+     300,
+     "lowi",
+     "WhatsApp video ~5 MB/min"
+    ],
+    [
+     540,
+     "starhub",
+     "Zoom 1:1 SD"
+    ],
+    [
+     900,
+     "lowi",
+     "video call apps high end"
+    ]
+   ],
+   "default_mb_h": 300,
+   "default_why": "Lowi 写 WhatsApp 视频约每分钟 5MB"
+  }
+ ],
+ "extras": [
+  {
+   "key": "email",
+   "zh": "收发邮件（不带附件）",
+   "values": [
+    [
+     "1 MB / 40 emails",
+     "onenz"
+    ],
+    [
+     "~1000 emails / GB",
+     "vodafone_uk"
+    ]
+   ]
+  },
+  {
+   "key": "os_update",
+   "zh": "系统更新",
+   "values": [
+    [
+     "1–2 GB per security update",
+     "lowi"
+    ]
+   ],
+   "tip_zh": "出国前关掉蜂窝网络自动更新，否则一次就可能吃掉 1–2GB。"
+  },
+  {
+   "key": "photo_upload",
+   "zh": "发照片/视频到朋友圈、相册备份",
+   "values": [],
+   "status": "unknown",
+   "tip_zh": "没找到运营商公开数字，工具里别给数，只提示「相册自动备份请改成仅 Wi-Fi」。"
+  },
+  {
+   "key": "hotspot",
+   "zh": "开热点给别人用",
+   "values": [],
+   "status": "not_a_rate",
+   "tip_zh": "热点不是一种用量，等于把别人的用量加到你这张卡上：工具里按同行人数把他们的用量加进来。"
+  }
+ ],
+ "presets": {
+  "_note": "以下每天小时数是我们自己定的示例，不是来源数据，前端可让用户自己拖。",
+  "light": {
+   "zh": "轻度：导航 + 聊天",
+   "hours_per_day": {
+    "maps": 1.5,
+    "browsing": 0.5,
+    "social_feed": 0.5,
+    "voice_call": 0.25
+   },
+   "mb_per_day_with_defaults": 149
+  },
+  "medium": {
+   "zh": "中度：再刷点社交和短视频",
+   "hours_per_day": {
+    "maps": 1.5,
+    "browsing": 1,
+    "social_feed": 1,
+    "short_video": 0.5,
+    "voice_call": 0.25,
+    "video_call": 0.15
+   },
+   "mb_per_day_with_defaults": 699
+  },
+  "heavy": {
+   "zh": "重度：天天刷视频、视频通话",
+   "hours_per_day": {
+    "maps": 1.5,
+    "browsing": 1,
+    "social_feed": 1,
+    "short_video": 1.5,
+    "video_hd": 0.5,
+    "voice_call": 0.25,
+    "video_call": 0.5
+   },
+   "mb_per_day_with_defaults": 2394
+  }
+ }
+}

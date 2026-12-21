@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <h1 id="t-title"></h1>
+  <label><span id="t-where"></span><select id="where"></select></label>
+  <label><span id="t-days"></span><input id="days" type="number" min="1" max="180" value="7" /></label>
+  <label><span id="t-use"></span><select id="use"></select></label>
+  <p id="result" class="result"></p>
+  <a id="go" class="btn" target="_blank"></a>
+  <a id="phone" class="link" target="_blank"></a>
+  <label class="small"><input id="notify" type="checkbox" checked /> <span id="t-notify"></span></label>
+  <p class="small" id="t-note"></p>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "esim-travel-tools",
+  "version": "0.1.0",
+  "description": "Does my phone support a travel eSIM? How much mobile data will my trip need? Small, dependency-free functions with sourced data (Apple, Samsung, Google official pages; carrier averages).",
+  "type": "module",
+  "main": "index.js",
+  "bin": { "esim-travel": "cli.js" },
+  "files": ["index.js", "cli.js", "lib/", "README.md", "LICENSE"],
+  "scripts": { "test": "node --test" },
+  "keywords": ["esim", "travel", "roaming", "data-usage", "iphone", "android", "phone-compatibility"],
+  "homepage": "https://esim.feivora.com/guide/phone-esim-check/",
+  "license": "MIT",
+  "author": "Feivora (https://esim.feivora.com)",
+  "engines": { "node": ">=18" }
+}

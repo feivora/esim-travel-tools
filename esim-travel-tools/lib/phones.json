@@ -1,0 +1,382 @@
+{
+  "_meta": {
+    "title": "手机能不能用旅行 eSIM：机型规则",
+    "checked": "2026-12-21",
+    "rule": "只放官方页写明的；官方没写的标 check（让客人看手机设置 / 发型号给客服），不凭印象填。",
+    "sources": {
+      "apple_esim": {
+        "url": "https://support.apple.com/en-us/118669",
+        "says": "eSIM 需要 iPhone XS、XS Max、XR 或更新机型；中国大陆只有 iPhone 18 Pro、18 Pro Max、Duo、17e、Air 支持 eSIM；香港澳门部分机型是两张 nano-SIM 卡。"
+      },
+      "apple_dual_nano": {
+        "url": "https://support.apple.com/zh-cn/guide/iphone/aside/iphaf8b05bcc/ios",
+        "says": "中国大陆、香港、澳门两张 nano-SIM 卡的机型和型号号码（12-21 在浏览器逐条抄）。"
+      },
+      "apple_cn_esim": {
+        "url": "https://support.apple.com/zh-cn/123879",
+        "date": "2026-09-09",
+        "says": "国行支持 eSIM 的 5 款及型号号码；大陆境内装不了境外运营商 eSIM；境外要开定位服务；最多存两张；删掉的国内 eSIM 回国去营业厅恢复。"
+      },
+      "pixel": {
+        "url": "https://support.google.com/pixelphone/answer/9449293?hl=en",
+        "says": "Pixel 3a 及以后可一张实体卡 + 一张 eSIM；Pixel 7 及以后可同时两张 eSIM；美国 Pixel 10 及以后（10 Pro Fold 除外）只有 eSIM；日本买的 Pixel 3a 不能双卡。"
+      },
+      "samsung_au": {
+        "url": "https://www.samsung.com/au/support/mobile-devices/esim-compatibility/",
+        "date": "2026-09-21",
+        "says": "澳洲版 Galaxy 支持 eSIM 的手机清单；写明是澳洲版，别的地区可能不同。"
+      },
+      "samsung_hk": {
+        "url": "https://www.samsung.com/hk_en/support/mobile-devices/galaxy-esim-and-supported-network-carrier/",
+        "date": "2026-09-22",
+        "says": "香港版只列 S26 系列、Z Flip8 / Flip、Z Fold8 系列（加平板）；写明「视原产地，列出的机型也可能不支持」。"
+      }
+    }
+  },
+  "iphone": {
+    "esim_min": "iPhone XS / XS Max / XR",
+    "no_esim_older": [
+      "iPhone X",
+      "iPhone 8",
+      "iPhone 8 Plus",
+      "iPhone 7",
+      "iPhone 7 Plus",
+      "iPhone SE (第一代)",
+      "更早"
+    ],
+    "models": [
+      {
+        "id": "xs",
+        "name": "iPhone XS"
+      },
+      {
+        "id": "xsmax",
+        "name": "iPhone XS Max"
+      },
+      {
+        "id": "xr",
+        "name": "iPhone XR"
+      },
+      {
+        "id": "11",
+        "name": "iPhone 11",
+        "cn_hk_dual": "A2223"
+      },
+      {
+        "id": "11pro",
+        "name": "iPhone 11 Pro",
+        "cn_hk_dual": "A2217"
+      },
+      {
+        "id": "11promax",
+        "name": "iPhone 11 Pro Max",
+        "cn_hk_dual": "A2220"
+      },
+      {
+        "id": "se2",
+        "name": "iPhone SE (第二代)"
+      },
+      {
+        "id": "se3",
+        "name": "iPhone SE (第三代)"
+      },
+      {
+        "id": "12mini",
+        "name": "iPhone 12 mini"
+      },
+      {
+        "id": "12",
+        "name": "iPhone 12",
+        "cn_hk_dual": "A2404"
+      },
+      {
+        "id": "12pro",
+        "name": "iPhone 12 Pro",
+        "cn_hk_dual": "A2408"
+      },
+      {
+        "id": "12promax",
+        "name": "iPhone 12 Pro Max",
+        "cn_hk_dual": "A2412"
+      },
+      {
+        "id": "13mini",
+        "name": "iPhone 13 mini"
+      },
+      {
+        "id": "13",
+        "name": "iPhone 13",
+        "cn_hk_dual": "A2634"
+      },
+      {
+        "id": "13pro",
+        "name": "iPhone 13 Pro",
+        "cn_hk_dual": "A2639"
+      },
+      {
+        "id": "13promax",
+        "name": "iPhone 13 Pro Max",
+        "cn_hk_dual": "A2644"
+      },
+      {
+        "id": "14",
+        "name": "iPhone 14",
+        "cn_hk_dual": "A2884"
+      },
+      {
+        "id": "14plus",
+        "name": "iPhone 14 Plus",
+        "cn_hk_dual": "A2888"
+      },
+      {
+        "id": "14pro",
+        "name": "iPhone 14 Pro",
+        "cn_hk_dual": "A2892"
+      },
+      {
+        "id": "14promax",
+        "name": "iPhone 14 Pro Max",
+        "cn_hk_dual": "A2896"
+      },
+      {
+        "id": "15",
+        "name": "iPhone 15",
+        "cn_hk_dual": "A3092"
+      },
+      {
+        "id": "15plus",
+        "name": "iPhone 15 Plus",
+        "cn_hk_dual": "A3096"
+      },
+      {
+        "id": "15pro",
+        "name": "iPhone 15 Pro",
+        "cn_hk_dual": "A3104"
+      },
+      {
+        "id": "15promax",
+        "name": "iPhone 15 Pro Max",
+        "cn_hk_dual": "A3108"
+      },
+      {
+        "id": "16",
+        "name": "iPhone 16",
+        "cn_hk_dual": "A3288"
+      },
+      {
+        "id": "16plus",
+        "name": "iPhone 16 Plus",
+        "cn_hk_dual": "A3291"
+      },
+      {
+        "id": "16pro",
+        "name": "iPhone 16 Pro",
+        "cn_hk_dual": "A3294"
+      },
+      {
+        "id": "16promax",
+        "name": "iPhone 16 Pro Max",
+        "cn_hk_dual": "A3297"
+      },
+      {
+        "id": "16e",
+        "name": "iPhone 16e",
+        "cn_only_dual": "A3410"
+      },
+      {
+        "id": "17",
+        "name": "iPhone 17",
+        "cn_hk_dual": "A3521"
+      },
+      {
+        "id": "17pro",
+        "name": "iPhone 17 Pro",
+        "cn_hk_dual": "A3524"
+      },
+      {
+        "id": "17promax",
+        "name": "iPhone 17 Pro Max",
+        "cn_hk_dual": "A3527"
+      },
+      {
+        "id": "17e",
+        "name": "iPhone 17e",
+        "cn_esim": "A3635"
+      },
+      {
+        "id": "air",
+        "name": "iPhone Air",
+        "cn_esim": "A3518",
+        "esim_only": true
+      },
+      {
+        "id": "duo",
+        "name": "iPhone Duo",
+        "cn_esim": "A3721",
+        "esim_only": true
+      },
+      {
+        "id": "18pro",
+        "name": "iPhone 18 Pro",
+        "cn_esim": "A3715"
+      },
+      {
+        "id": "18promax",
+        "name": "iPhone 18 Pro Max",
+        "cn_esim": "A3718"
+      }
+    ],
+    "notes": [
+      "cn_hk_dual：Apple 列为大陆 / 香港 / 澳门两张 nano-SIM 的型号号码 → 这些版本没有 eSIM（118669 + 双卡页合起来得出）。",
+      "cn_only_dual：只列了中国大陆版（16e）。",
+      "cn_esim：国行支持 eSIM 的型号号码（123879）；大陆境内装不了旅行 eSIM，出境、开定位后再装。",
+      "XS / XS Max / XR、12 mini、13 mini、SE 的大陆 / 港澳版：Apple 现在的页没逐个写 → 工具给「看设置里有没有添加 eSIM」，不下结论。",
+      "港澳版 17e / 18 Pro / Air / Duo：官方没逐个写 → 同上。"
+    ]
+  },
+  "android": {
+    "samsung": {
+      "source": "samsung_au",
+      "models_au": [
+        "S26",
+        "S26+",
+        "S26 Ultra",
+        "S26 FE",
+        "S25",
+        "S25+",
+        "S25 Ultra",
+        "S25 Edge",
+        "S25 FE",
+        "S24",
+        "S24+",
+        "S24 Ultra",
+        "S24 FE",
+        "S23",
+        "S23+",
+        "S23 Ultra",
+        "S23 FE",
+        "S22",
+        "S22+",
+        "S22 Ultra",
+        "S21",
+        "S21+",
+        "S21 Ultra",
+        "S20",
+        "S20+",
+        "S20 Ultra",
+        "Note20",
+        "Note20 Ultra",
+        "Z Fold8 Ultra",
+        "Z Fold8",
+        "Z Flip8",
+        "Z Fold7",
+        "Z Flip7",
+        "Z Flip7 FE",
+        "Z Fold6",
+        "Z Flip6",
+        "Z Fold5",
+        "Z Flip5",
+        "Z Fold4",
+        "Z Flip4",
+        "Z Fold3",
+        "Z Flip3",
+        "Z Fold2",
+        "Z Flip 5G",
+        "Z Flip",
+        "Galaxy Fold",
+        "A36 5G",
+        "A56 5G",
+        "A55 5G",
+        "XCover 7",
+        "XCover 7 Pro"
+      ],
+      "region_rule": "清单是澳洲版；三星港版页写明「视原产地，列出的机型也可能不支持」。中国大陆版没有找到三星官方清单 → 一律「看设置 / 拨 *#06# 看 EID」。",
+      "models_hk": [
+        "S26",
+        "S26+",
+        "S26 Ultra",
+        "Z Flip8",
+        "Z Flip",
+        "Z Fold8 Ultra",
+        "Z Fold8"
+      ]
+    },
+    "pixel": {
+      "source": "pixel",
+      "rule": "Pixel 3a 及以后有 eSIM；日本买的 Pixel 3a 不能双卡；美国版 Pixel 10 起只有 eSIM（10 Pro Fold 除外）。"
+    },
+    "others": {
+      "brands": [
+        "华为",
+        "荣耀",
+        "小米 / 红米",
+        "OPPO / 一加",
+        "vivo / iQOO",
+        "摩托罗拉",
+        "其他"
+      ],
+      "rule": "没有统一官方清单，本工具不逐型号判断：教客人拨 *#06# 看有没有 EID，或在设置里找「添加 eSIM」，拿不准把型号发客服。中国大陆版安卓多数是双实体卡——这句没有官方出处，页面上写成「很多大陆版没有，以手机设置为准」。"
+    }
+  },
+  "universal_checks": [
+    {
+      "zh": "拨 *#06#，出现标着 EID 的一长串数字 → 有 eSIM。",
+      "en": "Dial *#06#. If you see a long number labelled EID, your phone has eSIM.",
+      "es": "Marca *#06#. Si aparece un número largo con la etiqueta EID, tu móvil tiene eSIM."
+    },
+    {
+      "zh": "iPhone：设置 → 蜂窝网络，看到「添加 eSIM」就支持。",
+      "en": "iPhone: Settings → Cellular. If you see Add eSIM, it's supported.",
+      "es": "iPhone: Ajustes → Datos móviles. Si ves «Añadir eSIM», es compatible."
+    },
+    {
+      "zh": "还要没有运营商锁：iPhone 设置 → 通用 → 关于本机 → 运营商锁显示「无 SIM 卡限制」。",
+      "en": "It must also be carrier-unlocked: Settings → General → About → Carrier Lock shows No SIM restrictions.",
+      "es": "Además debe estar libre: Ajustes → General → Información → Bloqueo del operador: «Sin restricciones de SIM»."
+    }
+  ],
+  "regions": {
+    "_note": "工具第三步「在哪买的」统一用这 8 项，所有品牌都要选；选「不记得」就教查型号号码 / EID。",
+    "options": [
+      {
+        "id": "cn",
+        "zh": "中国大陆（国行）"
+      },
+      {
+        "id": "hkmo",
+        "zh": "香港 / 澳门"
+      },
+      {
+        "id": "tw",
+        "zh": "台湾"
+      },
+      {
+        "id": "us",
+        "zh": "美国"
+      },
+      {
+        "id": "jp",
+        "zh": "日本"
+      },
+      {
+        "id": "eu",
+        "zh": "欧洲 / 英国"
+      },
+      {
+        "id": "au",
+        "zh": "澳大利亚"
+      },
+      {
+        "id": "other",
+        "zh": "其他地方"
+      },
+      {
+        "id": "unknown",
+        "zh": "不记得 / 二手"
+      }
+    ],
+    "iphone_rule": "Apple 只把中国大陆、香港澳门列为特殊版本（118669 + 双卡页）；其余地区 XS 以后都有 eSIM → tw/us/jp/eu/au/other 同一判断。",
+    "samsung_rule": "au 用澳洲版清单（官方）；hkmo 用港版清单（官方，只有 S26 / Z Flip8 / Flip / Z Fold8 系列），澳洲清单里有、港版清单没有的给「看设置」；cn、tw、us、jp、eu、other 没找到三星该地区官方清单 → 给「看设置 / *#06# 看 EID」。",
+    "pixel_rule": "Pixel 3a 及以后有 eSIM（各地区）；日本买的 Pixel 3a 只是不能双卡，eSIM 本身照常。"
+  }
+}
