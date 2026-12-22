@@ -1,1 +1,4 @@
-{ "appDesc": { "message": "出国前估一下要多少流量、手机能不能用 eSIM；到了新时区提醒你上网。" } }
+{
+  "extName": { "message": "出国上网小助手：估流量、查 eSIM" },
+  "extDesc": { "message": "出国前估一下要多少流量，查你的 iPhone 能不能用 eSIM。不用注册，不收集数据。" }
+}

@@ -19,13 +19,15 @@ export function checkIphone(phones, { modelId, region = "unknown", aNumber } = {
     const dual = models.find((m) => m.cn_hk_dual === a || m.cn_only_dual === a);
     if (dual) return out("no", dual, dual.cn_only_dual ? "cn" : "cnhkmo", ["apple_dual_nano", "apple_esim"]);
     if (!/^A\d{4}$/.test(a)) return out("check", null, region, [], "bad_a_number");
-    // 号码不在两张官方表里：不是这两张表里的国行 / 港澳双卡版。
-    // 只有大陆、港澳版号码官方都列了的机型（cn_hk_dual：11–17 系列）才能就此断定是别处买的 → 能用；
-    // 别的机型（XS、XR、SE、mini、16e、17e、Air、Duo、18 Pro）港澳版号码官方没逐个写，号码对不上也可能是港澳版，
-    // 只给「看设置」（规格：港澳版这几款别改成「能用」）。没选机型也一样不下结论。
-    const m = models.find((x) => x.id === modelId);
-    if (m?.cn_hk_dual) return out("yes", m, "other", ["apple_esim", "apple_dual_nano"]);
-    return out("check", m || null, region, ["apple_esim"], m ? "a_number_not_listed" : "unknown_model");
+    // 苹果官方「识别 iPhone 机型」的完整号码表（phones.json iphone.numbers，108044）：号码对上哪款、在哪卖的就按哪款说，不看客人选的机型；
+    // 表里查不到的（填错、编的）一律请客人再确认，不说「能用」（12-22：以前填 A9999 也会说能用）
+    if (phones.iphone.older_numbers.includes(a)) return out("no", null, region, ["apple_numbers", "apple_esim"], "older_than_xs");
+    const hit = models.find((x) => Object.values(phones.iphone.numbers[x.id]).some((l) => l.includes(a)));
+    if (!hit) return out("check", models.find((x) => x.id === modelId) || null, region, ["apple_numbers"], "a_number_not_listed");
+    const n = phones.iphone.numbers[hit.id];
+    if (n.cn?.includes(a) || n.cnhkmo?.includes(a)) return out("no", hit, n.cn ? "cn" : "cnhkmo", ["apple_numbers", "apple_esim"], "cn_not_listed"); // 大陆有 eSIM 的 5 款上面已经答了
+    if (hit.hk_dual && !n.jp?.includes(a)) return out("check", hit, region, ["apple_numbers", "apple_hk_esim"], "hk_number_unknown"); // XS Max、XR 的港澳版也是双实体卡，苹果没写它是哪个号码
+    return out("yes", hit, "other", ["apple_numbers", "apple_esim"]);
   }
   const m = models.find((x) => x.id === modelId);
   if (!m) return out("no", null, region, ["apple_esim"], "older_than_xs");
@@ -36,12 +38,12 @@ export function checkIphone(phones, { modelId, region = "unknown", aNumber } = {
     return out("no", m, region, ["apple_esim"], "cn_not_listed"); // 118669：大陆只有 5 款支持
   }
   if (region === "hkmo") {
-    if (m.cn_hk_dual) return out("no", m, region, ["apple_dual_nano"]);
+    if (m.hk_esim) return out("yes", m, region, ["apple_hk_esim"]);
+    if (m.cn_hk_dual || m.hk_dual) return out("no", m, region, ["apple_dual_nano", "apple_hk_esim"]);
     return out("check", m, region, ["apple_esim"], "hkmo_not_listed");
   }
   // 不知道在哪买的：让客人查型号号码
-  if (m.cn_hk_dual || m.cn_only_dual || m.cn_esim) return out("check", m, region, ["apple_dual_nano", "apple_cn_esim"], "need_a_number");
-  return out("check", m, region, ["apple_esim"], "need_region");
+  return out("check", m, region, ["apple_numbers"], "need_a_number");
 }
 
 export function checkAndroid(phones, { brand, model = "", region = "unknown" } = {}) {
@@ -59,11 +61,15 @@ export function checkAndroid(phones, { brand, model = "", region = "unknown" } =
     return out("check", name, region, ["samsung_au", "samsung_hk"], "samsung_region_varies");
   }
   if (brand === "pixel") {
-    const n = parseFloat(String(model).replace(/[^0-9.]/g, ""));
-    const isA = /a/i.test(model);
-    if (!n) return out("check", null, region, ["pixel"], "pixel_unknown");
-    if (n > 3 || (n === 3 && isA)) return out("yes", { name: "Pixel " + model }, region, ["pixel"]);
-    return out("check", { name: "Pixel " + model }, region, ["pixel"], "pixel_old");
+    const s = String(model).trim();
+    const name = { name: "Pixel " + s };
+    if (/^fold\b/i.test(s)) return out("yes", name, region, ["pixel"]);
+    const [, num, isA] = /^(\d+)\s*(a\b)?/i.exec(s) || [];
+    if (!num) return out("check", null, region, ["pixel"], "pixel_unknown");
+    // 3a：美国 Verizon 和日本卖的用不了 eSIM（Google 7086887）
+    if (num === "3" && isA) return ["eu", "au", "tw", "other"].includes(region) ? out("yes", name, region, ["pixel_3a"]) : region === "jp" ? out("no", name, region, ["pixel_3a"], "pixel_3a_jp") : out("check", name, region, ["pixel_3a"], "pixel_3a");
+    if (Number(num) > 3) return out("yes", name, region, ["pixel"]);
+    return out("check", name, region, ["pixel"], "pixel_old");
   }
   return out("check", null, region, [], "android_no_official_list");
 }
@@ -81,17 +87,17 @@ export const shareUrl = (lang = "zh", ref = "share") =>
   `${ORIGIN}${LANG_PREFIX[lang] ?? ""}${TOOL_PATH}?ref=${encodeURIComponent(ref)}&utm_source=share&utm_medium=tool&utm_campaign=esim_check`;
 
 // 嵌入版（/embed/esim-check/，给合作网站 iframe 用，noindex）：ref 只认登记过的合作码（同 src/planner.js EMBED_REFS，
-// 测试核两边一样；老板同意一家合作方才加），没登记的一律当 embed。唯一的出口去主站首页（各语言），
+// 测试核两边一样；老板同意一家合作方才加），/widget.js 自动带的 embed-<对方域名> 也认（12-21 晚）；别的一律当 embed。出口去主站首页（各语言），
 // 带 utm_source=<码或 embed>、utm_medium=embed、utm_campaign=esim_check（和 C 路 embedOut 同一种写法）
 export const TOOL_REFS = ["demo"];
 export const embedRef = (v, refs = TOOL_REFS) => {
   const r = String(v || "").toLowerCase();
-  return /^[a-z0-9][a-z0-9_-]{0,31}$/.test(r) && refs.includes(r) ? r : null;
+  return /^[a-z0-9][a-z0-9_-]{0,31}$/.test(r) && refs.includes(r) ? r : /^embed-[a-z0-9][a-z0-9.-]{1,33}$/.test(r) ? r : null;
 };
 // 嵌入页放在主站或 feivora.com 子域时出口回主站；本机预览回本机（同 src/planner.js siteOrigin）
 export const exitOrigin = (loc) => (/(^|\.)feivora\.com$/.test(loc?.hostname || "") ? ORIGIN : loc?.origin || ORIGIN);
 export const embedExit = (lang = "zh", ref = null, origin = typeof location !== "undefined" ? exitOrigin(location) : ORIGIN) =>
-  `${origin}${LANG_PREFIX[lang] ?? ""}/?` + new URLSearchParams({ utm_source: ref || "embed", utm_medium: "embed", utm_campaign: "esim_check" }).toString();
+  `${origin}${LANG_PREFIX[lang] ?? ""}/?` + new URLSearchParams({ ref: ref || "embed", utm_source: ref || "embed", utm_medium: "embed", utm_campaign: "esim_check" }).toString();
 
 // 分享文案（结果页「一起出发的人也测一下」和分享卡片用）
 export function shareText(result, lang = "zh", ref = "share") {

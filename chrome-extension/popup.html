@@ -1,7 +1,8 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8" />
+  <title>Travel Data Helper</title>
   <link rel="stylesheet" href="popup.css" />
 </head>
 <body>
@@ -9,11 +10,17 @@
   <label><span id="t-where"></span><select id="where"></select></label>
   <label><span id="t-days"></span><input id="days" type="number" min="1" max="180" value="7" /></label>
   <label><span id="t-use"></span><select id="use"></select></label>
-  <p id="result" class="result"></p>
-  <a id="go" class="btn" target="_blank"></a>
-  <a id="phone" class="link" target="_blank"></a>
-  <label class="small"><input id="notify" type="checkbox" checked /> <span id="t-notify"></span></label>
+  <p class="result" aria-live="polite"><strong id="gb"></strong><br /><span class="small" id="mb"></span></p>
+  <a id="go" class="btn" target="_blank" rel="noopener"></a>
   <p class="small" id="t-note"></p>
+  <h2 id="t-phone"></h2>
+  <div class="row">
+    <label><span id="t-model"></span><select id="model"></select></label>
+    <label><span id="t-bought"></span><select id="bought"></select></label>
+  </div>
+  <p id="verdict" class="verdict" aria-live="polite" hidden></p>
+  <a id="phone" class="link" target="_blank" rel="noopener"></a>
+  <label class="small"><input id="remind" type="checkbox" /> <span id="t-remind"></span></label>
   <script type="module" src="popup.js"></script>
 </body>
 </html>

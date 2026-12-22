@@ -1,13 +1,21 @@
 {
   "manifest_version": 3,
-  "name": "Travel Data Helper – eSIM & roaming check",
+  "name": "__MSG_extName__",
   "short_name": "Travel Data Helper",
-  "version": "0.1.0",
-  "description": "How much mobile data will your trip need, and does your phone support eSIM? Reminds you when you land in a new time zone.",
+  "version": "0.2.0",
+  "description": "__MSG_extDesc__",
   "default_locale": "en",
+  "minimum_chrome_version": "121",
   "icons": { "16": "icons/icon-16.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
   "action": { "default_popup": "popup.html", "default_title": "Travel Data Helper" },
-  "background": { "service_worker": "background.js", "type": "module" },
+  "background": { "service_worker": "background.js", "scripts": ["background.js"], "type": "module" },
   "permissions": ["alarms", "notifications", "storage"],
-  "homepage_url": "https://esim.feivora.com/"
+  "homepage_url": "https://esim.feivora.com/",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "travel-data-helper@feivora.com",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  }
 }

@@ -12,15 +12,18 @@
         "url": "https://support.apple.com/zh-cn/guide/iphone/aside/iphaf8b05bcc/ios",
         "says": "中国大陆、香港、澳门两张 nano-SIM 卡的机型和型号号码（12-21 在浏览器逐条抄）。"
       },
+      "apple_hk_esim": { "url": "https://support.apple.com/en-us/108898", "says": "港澳版 iPhone 18 Pro、18 Pro Max、Duo、17e、17、Air、17 Pro、17 Pro Max、16e、13 mini、12 mini、SE（第二、三代）、XS 用 eSIM 做双卡；17 系列和 16e 的两张 nano-SIM 版只在中国大陆；XS Max、XR 的大陆和港澳版是两张 nano-SIM。12-22 核，香港官网 iPhone 17、17 Pro Max 规格页也写 nano-SIM and eSIM。" },
       "apple_cn_esim": {
         "url": "https://support.apple.com/zh-cn/123879",
         "date": "2026-09-09",
         "says": "国行支持 eSIM 的 5 款及型号号码；大陆境内装不了境外运营商 eSIM；境外要开定位服务；最多存两张；删掉的国内 eSIM 回国去营业厅恢复。"
       },
+      "apple_numbers": { "url": "https://support.apple.com/en-us/108044", "says": "每款 iPhone 的全部型号号码和销售地区（iphone.numbers：cn 只大陆、cnhkmo 大陆和港澳、jp 日本（只有 XS Max、XR 单列）；other 别处或没标地区；older_numbers 是 iPhone X 及更早）。12-22 整页抄。" },
       "pixel": {
         "url": "https://support.google.com/pixelphone/answer/9449293?hl=en",
         "says": "Pixel 3a 及以后可一张实体卡 + 一张 eSIM；Pixel 7 及以后可同时两张 eSIM；美国 Pixel 10 及以后（10 Pro Fold 除外）只有 eSIM；日本买的 Pixel 3a 不能双卡。"
       },
+      "pixel_3a": { "url": "https://support.google.com/pixelphone/answer/7086887?hl=en", "says": "从 Verizon 或在日本买的 Pixel 3a 用不了 eSIM；Pixel 4 及以后都可以。" },
       "samsung_au": {
         "url": "https://www.samsung.com/au/support/mobile-devices/esim-compatibility/",
         "date": "2026-09-21",
@@ -44,18 +47,58 @@
       "iPhone SE (第一代)",
       "更早"
     ],
+    "numbers": {
+      "xs": {"other": ["A1920", "A2097", "A2098", "A2099"], "cn": ["A2100"]},
+      "xsmax": {"other": ["A1921", "A2101", "A2103"], "jp": ["A2102"], "cn": ["A2104"]},
+      "xr": {"other": ["A1984", "A2105", "A2107"], "jp": ["A2106"], "cn": ["A2108"]},
+      "11": {"other": ["A2111", "A2221"], "cnhkmo": ["A2223"]},
+      "11pro": {"other": ["A2160", "A2215"], "cnhkmo": ["A2217"]},
+      "11promax": {"other": ["A2161", "A2218"], "cnhkmo": ["A2220"]},
+      "se2": {"other": ["A2275", "A2296"], "cn": ["A2298"]},
+      "se3": {"other": ["A2595", "A2782", "A2784", "A2783"], "cn": ["A2785"]},
+      "12mini": {"other": ["A2176", "A2398", "A2399"], "cn": ["A2400"]},
+      "12": {"other": ["A2172", "A2402", "A2403"], "cnhkmo": ["A2404"]},
+      "12pro": {"other": ["A2341", "A2406", "A2407"], "cnhkmo": ["A2408"]},
+      "12promax": {"other": ["A2342", "A2410", "A2411"], "cnhkmo": ["A2412"]},
+      "13mini": {"other": ["A2481", "A2626", "A2630", "A2628"], "cn": ["A2629"]},
+      "13": {"other": ["A2482", "A2631", "A2635", "A2633"], "cnhkmo": ["A2634"]},
+      "13pro": {"other": ["A2483", "A2636", "A2640", "A2638"], "cnhkmo": ["A2639"]},
+      "13promax": {"other": ["A2484", "A2641", "A2645", "A2643"], "cnhkmo": ["A2644"]},
+      "14": {"other": ["A2649", "A2881", "A2883", "A2882"], "cnhkmo": ["A2884"]},
+      "14plus": {"other": ["A2632", "A2885", "A2887", "A2886"], "cnhkmo": ["A2888"]},
+      "14pro": {"other": ["A2650", "A2889", "A2891", "A2890"], "cnhkmo": ["A2892"]},
+      "14promax": {"other": ["A2651", "A2893", "A2895", "A2894"], "cnhkmo": ["A2896"]},
+      "15": {"other": ["A2846", "A3089", "A3090"], "cnhkmo": ["A3092"]},
+      "15plus": {"other": ["A2847", "A3093", "A3094"], "cnhkmo": ["A3096"]},
+      "15pro": {"other": ["A2848", "A3101", "A3102"], "cnhkmo": ["A3104"]},
+      "15promax": {"other": ["A2849", "A3105", "A3106"], "cnhkmo": ["A3108"]},
+      "16": {"other": ["A3081", "A3286", "A3287"], "cnhkmo": ["A3288"]},
+      "16plus": {"other": ["A3082", "A3289", "A3290"], "cnhkmo": ["A3291"]},
+      "16pro": {"other": ["A3083", "A3292", "A3293"], "cnhkmo": ["A3294"]},
+      "16promax": {"other": ["A3084", "A3295", "A3296"], "cnhkmo": ["A3297"]},
+      "16e": {"other": ["A3212", "A3408", "A3409"], "cn": ["A3410"]},
+      "17": {"other": ["A3258", "A3519", "A3520"], "cn": ["A3521"]},
+      "17pro": {"other": ["A3256", "A3522", "A3523"], "cn": ["A3524"]},
+      "17promax": {"other": ["A3257", "A3525", "A3526"], "cn": ["A3527"]},
+      "17e": {"other": ["A3575", "A3634"], "cn": ["A3635"]},
+      "air": {"other": ["A3260", "A3516", "A3517"], "cn": ["A3518"]},
+      "duo": {"other": ["A3447", "A3719", "A3720"], "cn": ["A3721"]},
+      "18pro": {"other": ["A3472", "A3713", "A3714"], "cn": ["A3715"]},
+      "18promax": {"other": ["A3473", "A3716", "A3717"], "cn": ["A3718"]}
+    },
+    "older_numbers": ["A1865", "A1901", "A1902", "A1863", "A1905", "A1906", "A1864", "A1897", "A1898", "A1660", "A1778", "A1779", "A1661", "A1784", "A1785", "A1723", "A1662", "A1724", "A1633", "A1688", "A1700", "A1634", "A1687", "A1699", "A1549", "A1586", "A1589", "A1522", "A1524", "A1593", "A1453", "A1457", "A1518", "A1528", "A1530", "A1533", "A1456", "A1507", "A1516", "A1529", "A1532", "A1428", "A1429", "A1442", "A1431", "A1387", "A1349", "A1332", "A1325", "A1303", "A1324", "A1241", "A1203"],
     "models": [
       {
         "id": "xs",
-        "name": "iPhone XS"
+        "name": "iPhone XS", "hk_esim": true
       },
       {
         "id": "xsmax",
-        "name": "iPhone XS Max"
+        "name": "iPhone XS Max", "hk_dual": true
       },
       {
         "id": "xr",
-        "name": "iPhone XR"
+        "name": "iPhone XR", "hk_dual": true
       },
       {
         "id": "11",
@@ -74,15 +117,15 @@
       },
       {
         "id": "se2",
-        "name": "iPhone SE (第二代)"
+        "name": "iPhone SE (第二代)", "hk_esim": true
       },
       {
         "id": "se3",
-        "name": "iPhone SE (第三代)"
+        "name": "iPhone SE (第三代)", "hk_esim": true
       },
       {
         "id": "12mini",
-        "name": "iPhone 12 mini"
+        "name": "iPhone 12 mini", "hk_esim": true
       },
       {
         "id": "12",
@@ -101,7 +144,7 @@
       },
       {
         "id": "13mini",
-        "name": "iPhone 13 mini"
+        "name": "iPhone 13 mini", "hk_esim": true
       },
       {
         "id": "13",
@@ -180,58 +223,58 @@
       },
       {
         "id": "16e",
-        "name": "iPhone 16e",
+        "name": "iPhone 16e", "hk_esim": true,
         "cn_only_dual": "A3410"
       },
       {
         "id": "17",
-        "name": "iPhone 17",
-        "cn_hk_dual": "A3521"
+        "name": "iPhone 17", "hk_esim": true,
+        "cn_only_dual": "A3521"
       },
       {
         "id": "17pro",
-        "name": "iPhone 17 Pro",
-        "cn_hk_dual": "A3524"
+        "name": "iPhone 17 Pro", "hk_esim": true,
+        "cn_only_dual": "A3524"
       },
       {
         "id": "17promax",
-        "name": "iPhone 17 Pro Max",
-        "cn_hk_dual": "A3527"
+        "name": "iPhone 17 Pro Max", "hk_esim": true,
+        "cn_only_dual": "A3527"
       },
       {
         "id": "17e",
-        "name": "iPhone 17e",
+        "name": "iPhone 17e", "hk_esim": true,
         "cn_esim": "A3635"
       },
       {
         "id": "air",
-        "name": "iPhone Air",
+        "name": "iPhone Air", "hk_esim": true,
         "cn_esim": "A3518",
         "esim_only": true
       },
       {
         "id": "duo",
-        "name": "iPhone Duo",
+        "name": "iPhone Duo", "hk_esim": true,
         "cn_esim": "A3721",
         "esim_only": true
       },
       {
         "id": "18pro",
-        "name": "iPhone 18 Pro",
+        "name": "iPhone 18 Pro", "hk_esim": true,
         "cn_esim": "A3715"
       },
       {
         "id": "18promax",
-        "name": "iPhone 18 Pro Max",
+        "name": "iPhone 18 Pro Max", "hk_esim": true,
         "cn_esim": "A3718"
       }
     ],
     "notes": [
       "cn_hk_dual：Apple 列为大陆 / 香港 / 澳门两张 nano-SIM 的型号号码 → 这些版本没有 eSIM（118669 + 双卡页合起来得出）。",
-      "cn_only_dual：只列了中国大陆版（16e）。",
+      "cn_only_dual：只列了中国大陆版（16e、17 系列）。",
       "cn_esim：国行支持 eSIM 的型号号码（123879）；大陆境内装不了旅行 eSIM，出境、开定位后再装。",
-      "XS / XS Max / XR、12 mini、13 mini、SE 的大陆 / 港澳版：Apple 现在的页没逐个写 → 工具给「看设置里有没有添加 eSIM」，不下结论。",
-      "港澳版 17e / 18 Pro / Air / Duo：官方没逐个写 → 同上。"
+      "XS / XS Max / XR、12 mini、13 mini、SE 的大陆版号码在 numbers 里（108044）→ 没有 eSIM；XS Max、XR 的港澳版也是两张实体卡，但苹果没写号码，填到别的号码只说「不是在港澳买的就能用」。",
+      "hk_esim / hk_dual：港澳版有没有 eSIM 按 apple_hk_esim 那页（12-22 核）；使用手册那页 17 系列没标「仅限中国大陆」，以这页和香港官网规格页为准。"
     ]
   },
   "android": {
@@ -303,7 +346,7 @@
     },
     "pixel": {
       "source": "pixel",
-      "rule": "Pixel 3a 及以后有 eSIM；日本买的 Pixel 3a 不能双卡；美国版 Pixel 10 起只有 eSIM（10 Pro Fold 除外）。"
+      "rule": "Pixel 4 及以后有 eSIM；Pixel 3a 从美国 Verizon 或在日本买的用不了；美国版 Pixel 10 起只有 eSIM（10 Pro Fold 除外）。"
     },
     "others": {
       "brands": [
@@ -377,6 +420,6 @@
     ],
     "iphone_rule": "Apple 只把中国大陆、香港澳门列为特殊版本（118669 + 双卡页）；其余地区 XS 以后都有 eSIM → tw/us/jp/eu/au/other 同一判断。",
     "samsung_rule": "au 用澳洲版清单（官方）；hkmo 用港版清单（官方，只有 S26 / Z Flip8 / Flip / Z Fold8 系列），澳洲清单里有、港版清单没有的给「看设置」；cn、tw、us、jp、eu、other 没找到三星该地区官方清单 → 给「看设置 / *#06# 看 EID」。",
-    "pixel_rule": "Pixel 3a 及以后有 eSIM（各地区）；日本买的 Pixel 3a 只是不能双卡，eSIM 本身照常。"
+    "pixel_rule": "Pixel 4 及以后有 eSIM（各地区）；Pixel 3a 从美国 Verizon 或在日本买的用不了 eSIM（pixel_3a）。"
   }
 }

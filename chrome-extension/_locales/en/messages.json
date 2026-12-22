@@ -1,1 +1,4 @@
-{ "appDesc": { "message": "How much mobile data will your trip need, and does your phone support eSIM?" } }
+{
+  "extName": { "message": "Travel Data Helper: trip data & eSIM check" },
+  "extDesc": { "message": "Estimate how much mobile data your trip needs and check whether your iPhone supports eSIM. No account, no tracking." }
+}
